@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden English Dashboard PRO</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #05070a;
+        --card-bg: #0f1218;
+        --accent: #00f2ff;
+        --accent-purple: #7000ff;
+        --text-main: #ffffff;
+        --text-dim: #94a3b8;
+        --danger: #ff4d4d;
+        --success: #00ff88;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text-main);
+      }
+
+      /* Layout */
+      .app-layout {
+        display: flex;
+      }
+
+      .sidebar {
+        width: 230px;
+        height: 100vh;
+        background: #0b0f1a;
+        padding: 20px;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--accent);
+        margin-bottom: 30px;
+      }
+
+      .sidebar nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        color: var(--text-dim);
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .sidebar nav a:hover,
+      .sidebar nav a.active {
+        background: rgba(0, 242, 255, 0.1);
+        color: var(--accent);
+      }
+
+      .content {
+        flex: 1;
+        padding: 30px 40px;
+        max-width: 1400px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .user-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Cards */
+      .glass-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        transition: 0.3s;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 0 25px rgba(0, 242, 255, 0.25);
+      }
+
+      /* KPI */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .kpi-card {
+        text-align: center;
+      }
+
+      .kpi-card i {
+        font-size: 26px;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .kpi-value {
+        font-size: 36px;
+        font-weight: 800;
+      }
+
+      .kpi-label {
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+
+      /* Layout main */
+      .main-layout {
+        display: grid;
+        grid-template-columns: 2.5fr 1fr;
+        gap: 25px;
+      }
+
+      /* Alerts */
+      .alerts-panel {
+        background: rgba(255, 77, 77, 0.08);
+        border-left: 4px solid var(--danger);
+      }
+
+      .alert-item {
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Table */
+      .teacher-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .teacher-table td,
+      .teacher-table th {
+        padding: 12px;
+      }
+
+      .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+      }
+
+      .badge-star {
+        color: var(--success);
+      }
+      .badge-warn {
+        color: var(--danger);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo"><i class="fas fa-bolt"></i> GE</div>
+        <nav>
+          <a class="active"><i class="fas fa-chart-pie"></i> Dashboard</a>
+          <a><i class="fas fa-users"></i> Alumnos</a>
+          <a><i class="fas fa-calendar"></i> Clases</a>
+          <a><i class="fas fa-chalkboard-teacher"></i> Maestros</a>
+          <a><i class="fas fa-clock"></i> Horarios</a>
+          <a><i class="fas fa-cog"></i> Configuración</a>
+        </nav>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <div class="header">
+          <div>
+            <h1>⚡ GOLDEN ENGLISH : INSIGHTS</h1>
+            <p style="color: var(--text-dim)">
+              <span style="color: #00ff88">● En línea</span> • 29 Abril 2026
+            </p>
+          </div>
+
+          <div class="user-box">
+            <i class="fas fa-user-circle"></i>
+            <span>Director</span>
+          </div>
+        </div>
+
+        <!-- KPI -->
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <i class="fas fa-user-graduate"></i>
+            <div class="kpi-value">128</div>
+            <div class="kpi-label">Alumnos</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <i class="fas fa-chart-line"></i>
+            <div class="kpi-value">82%</div>
+            <div class="kpi-label">Asistencia</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <i class="fas fa-door-open"></i>
+            <div class="kpi-value">70%</div>
+            <div class="kpi-label">Ocupación</div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <i class="fas fa-wallet"></i>
+            <div class="kpi-value">$236K</div>
+            <div class="kpi-label">Ingresos • Últimos 30 días</div>
+          </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main-layout">
+          <div>
+            <div class="glass-card">
+              <h3>OCUPACIÓN</h3>
+              <canvas id="chart" height="120"></canvas>
+            </div>
+
+            <div class="glass-card" style="margin-top: 20px">
+              <h3>DESEMPEÑO MAESTROS</h3>
+              <table class="teacher-table">
+                <tr>
+                  <td>Sofía</td>
+                  <td>90%</td>
+                  <td><span class="badge badge-star">TOP</span></td>
+                </tr>
+                <tr>
+                  <td>Ana</td>
+                  <td>85%</td>
+                  <td><span class="badge badge-star">EXCELENTE</span></td>
+                </tr>
+                <tr>
+                  <td>Luis</td>
+                  <td>78%</td>
+                  <td>ESTABLE</td>
+                </tr>
+                <tr>
+                  <td>Pedro</td>
+                  <td>65%</td>
+                  <td><span class="badge badge-warn">REVISIÓN</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="glass-card alerts-panel">
+              <h3>ALERTAS</h3>
+              <div class="alert-item">⚠ 7 alumnos excedidos</div>
+              <div class="alert-item">👥 5 clases llenas</div>
+              <div class="alert-item">⏳ 11 estancados</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      new Chart(document.getElementById("chart"), {
+        type: "line",
+        data: {
+          labels: ["LUN", "MAR", "MIE", "JUE", "VIE"],
+          datasets: [
+            {
+              data: [75, 95, 78, 85, 52],
+              borderColor: "#00f2ff",
+              backgroundColor: "rgba(0,242,255,0.15)",
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 5,
+              pointBackgroundColor: "#00f2ff",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: "#94a3b8" },
+              grid: { color: "#1e293b" },
+            },
+            x: {
+              ticks: { color: "#94a3b8" },
+              grid: { display: false },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
